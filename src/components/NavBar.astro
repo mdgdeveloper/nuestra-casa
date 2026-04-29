@@ -17,11 +17,52 @@ const pathname = Astro.url.pathname;
 	class="sticky top-0 z-40 border-b border-white/70 bg-[color:var(--color-superficie)]/90 backdrop-blur-sm"
 >
 	<nav
-		class="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
+		class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
 	>
 		<a href="/" class="text-lg font-semibold text-grafito">Nuestra Casa</a>
+
+		<button
+			type="button"
+			class="inline-flex items-center justify-center rounded-lg border border-neblina/90 bg-white/70 p-2 text-grafito transition hover:bg-white md:hidden"
+			aria-label="Abrir menu"
+			aria-controls="primary-nav"
+			aria-expanded="false"
+			data-nav-toggle
+		>
+			<svg
+				data-icon-open
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				class="h-5 w-5"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					d="M4 6h16M4 12h16M4 18h16"></path>
+			</svg>
+			<svg
+				data-icon-close
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				class="hidden h-5 w-5"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					d="M6 6l12 12M6 18L18 6"></path>
+			</svg>
+		</button>
+
 		<ul
-			class="flex flex-wrap items-center gap-1 text-sm font-medium sm:gap-2"
+			id="primary-nav"
+			class="hidden w-full flex-col gap-1 rounded-2xl border border-neblina/90 bg-white/80 p-2 pt-4 text-sm font-medium shadow-soft md:flex md:w-auto md:flex-row md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0 md:pt-0 md:shadow-none"
+			data-nav-menu
 		>
 			{
 				links.map((link) => {
@@ -34,11 +75,12 @@ const pathname = Astro.url.pathname;
 							<a
 								href={link.href}
 								class:list={[
-									"rounded-full px-3 py-2 transition-colors",
+									"block rounded-xl px-3 py-2 transition-colors md:rounded-full",
 									isActive
 										? "bg-terracota/15 text-grafito"
 										: "text-grafito/80 hover:bg-terracota/10 hover:text-grafito",
 								]}
+								data-nav-link
 							>
 								{link.label}
 							</a>
@@ -49,3 +91,58 @@ const pathname = Astro.url.pathname;
 		</ul>
 	</nav>
 </header>
+
+<script>
+	const navToggle = document.querySelector("[data-nav-toggle]");
+	const navMenu = document.querySelector("[data-nav-menu]");
+	const openIcon = document.querySelector("[data-icon-open]");
+	const closeIcon = document.querySelector("[data-icon-close]");
+
+	if (
+		navToggle instanceof HTMLButtonElement &&
+		navMenu instanceof HTMLElement
+	) {
+		const closeMenu = () => {
+			navMenu.classList.add("hidden");
+			navMenu.classList.remove("flex");
+			navToggle.setAttribute("aria-expanded", "false");
+			openIcon?.classList.remove("hidden");
+			closeIcon?.classList.add("hidden");
+		};
+
+		const openMenu = () => {
+			navMenu.classList.remove("hidden");
+			navMenu.classList.add("flex");
+			navToggle.setAttribute("aria-expanded", "true");
+			openIcon?.classList.add("hidden");
+			closeIcon?.classList.remove("hidden");
+		};
+
+		navToggle.addEventListener("click", () => {
+			const expanded = navToggle.getAttribute("aria-expanded") === "true";
+			if (expanded) {
+				closeMenu();
+				return;
+			}
+
+			openMenu();
+		});
+
+		navMenu.addEventListener("click", (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) {
+				return;
+			}
+
+			if (window.innerWidth < 768 && target.closest("[data-nav-link]")) {
+				closeMenu();
+			}
+		});
+
+		window.addEventListener("resize", () => {
+			if (window.innerWidth >= 768) {
+				closeMenu();
+			}
+		});
+	}
+</script>
