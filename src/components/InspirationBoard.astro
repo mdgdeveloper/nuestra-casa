@@ -1,0 +1,32 @@
+---
+import ImageModalTrigger from "./ImageModalTrigger.astro";
+
+type Idea = string;
+
+const {
+    titulo = "Ideas e Inspiración",
+    descripcion = "Guarda aquí imágenes de inspiración, referencias de diseño y cualquier idea visual que te ayude a definir el estilo de cada ambiente.",
+    ideas = [] as Idea[],
+} = Astro.props;
+---
+
+<section
+    class="rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft"
+>
+    <div class="mb-6 flex flex-col gap-2">
+        <h2 class="text-3xl text-grafito">{titulo}</h2>
+        <p class="max-w-3xl text-sm text-grafito/75">{descripcion}</p>
+    </div>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {ideas.map((idea: Idea) => (
+            <ImageModalTrigger src={idea} alt="Imagen de inspiración">
+                <img
+                    src={idea}
+                    alt="Imagen de inspiración"
+                    class="h-48 w-full rounded-2xl object-cover"
+                    loading="lazy"
+                />
+            </ImageModalTrigger>
+        ))}
+    </div>
+</section>

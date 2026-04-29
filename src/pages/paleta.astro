@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { paleta as colores } from "../data/color";
+---
+
+<Layout
+	title="Nuestra Casa | Paleta de colores"
+	description="Paleta global con códigos de color del proyecto."
+>
+	<section
+		class="rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft"
+	>
+		<h1 class="mb-6 text-4xl text-grafito">Paleta de colores</h1>
+		<div class="overflow-x-auto">
+			<table class="min-w-full border-collapse text-left text-sm">
+				<thead>
+					<tr class="border-b border-neblina text-grafito">
+						<th class="px-3 py-3 font-semibold">Nombre</th>
+						<th class="px-3 py-3 font-semibold">Código</th>
+						<th class="px-3 py-3 font-semibold">Muestra</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						colores.map((color, index) => (
+							<tr
+								class:list={[
+									index % 2 === 0
+										? "bg-white/60"
+										: "bg-arena/45",
+									"border-b border-neblina/80",
+								]}
+							>
+								<td class="px-3 py-4 font-medium">
+									{color.nombre}
+								</td>
+								<td class="px-3 py-4">{color.codigo}</td>
+								<td class="px-3 py-4">
+									<div
+										class="h-12 w-40 rounded-xl border border-grafito/10"
+										style={`background:${color.codigo}`}
+									/>
+								</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
+</Layout>

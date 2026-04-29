@@ -1,0 +1,17 @@
+---
+import ImageModalTrigger from "./ImageModalTrigger.astro";
+
+const {
+    titulo = "Materiales y Acabados",
+    descripcion = "Aquí puedes guardar imágenes de los materiales y acabados que te gustaría usar en cada ambiente, como muestras de pintura, texturas de revestimientos, tipos de pisos, etc.",
+} = Astro.props;
+---
+
+<section
+    class="rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft"
+>
+    <div class="mb-6 flex flex-col gap-2">
+        <h2 class="text-3xl text-grafito">{titulo}</h2>
+        <p class="max-w-3xl text-sm text-grafito/75">{descripcion}</p>
+    </div>
+</section>

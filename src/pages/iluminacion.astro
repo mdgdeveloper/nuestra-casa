@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const luces = [
+	{
+		ubicacion: 'Salón - techo principal',
+		tipo: 'Lámpara colgante lineal',
+		kelvin: '3000K',
+		lumenes: '2400 lm',
+		modelo: 'Norte Luz / Línea Alba',
+		notas: 'Luz general cálida para reuniones.',
+	},
+	{
+		ubicacion: 'Esquina de lectura',
+		tipo: 'Lámpara de pie orientable',
+		kelvin: '2700K',
+		lumenes: '900 lm',
+		modelo: 'CasaForma / Leaf',
+		notas: 'Ideal para lectura nocturna sin deslumbrar.',
+	},
+	{
+		ubicacion: 'Comedor',
+		tipo: 'Aplique de pared doble',
+		kelvin: '3000K',
+		lumenes: '1400 lm',
+		modelo: 'Brillo Studio / Duna',
+		notas: 'Crear ambiente en cenas y encuentros.',
+	},
+];
+---
+
+<Layout title="Nuestra Casa | Iluminación" description="Plan de iluminación por ambiente con niveles de luz.">
+	<section class="rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft">
+		<h1 class="mb-3 text-4xl text-grafito">Iluminación</h1>
+		<p class="mb-6 max-w-3xl text-grafito/80">
+			Listado de luminarias con temperatura de color y potencia recomendada para mantener un ambiente acogedor.
+		</p>
+
+		<div class="overflow-x-auto">
+			<table class="min-w-full border-collapse text-left text-sm">
+				<thead>
+					<tr class="border-b border-neblina text-grafito">
+						<th class="px-3 py-3 font-semibold">Ubicación</th>
+						<th class="px-3 py-3 font-semibold">Tipo de lámpara</th>
+						<th class="px-3 py-3 font-semibold">Temperatura de color (Kelvin)</th>
+						<th class="px-3 py-3 font-semibold">Lúmenes</th>
+						<th class="px-3 py-3 font-semibold">Modelo/Marca</th>
+						<th class="px-3 py-3 font-semibold">Notas</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						luces.map((luz, index) => (
+							<tr class:list={[index % 2 === 0 ? 'bg-white/60' : 'bg-arena/45', 'border-b border-neblina/80']}>
+								<td class="px-3 py-4 font-medium">{luz.ubicacion}</td>
+								<td class="px-3 py-4">{luz.tipo}</td>
+								<td class="px-3 py-4">{luz.kelvin}</td>
+								<td class="px-3 py-4">{luz.lumenes}</td>
+								<td class="px-3 py-4">{luz.modelo}</td>
+								<td class="px-3 py-4">{luz.notas}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
+</Layout>

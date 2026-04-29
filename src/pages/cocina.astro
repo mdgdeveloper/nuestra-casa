@@ -1,0 +1,59 @@
+---
+import FurnitureTable from "../components/FurnitureTable.astro";
+import Layout from "../layouts/Layout.astro";
+
+import cocina_plano from "../assets/planos/cocina_plano.png";
+import iso_cocina from "../assets/planos/iso_cocina.png";
+import { calculateArea } from "../lib/calculateArea";
+import DesignBoard from "../components/DesignBoard.astro";
+
+// Ideas
+import cocina_1 from "../assets/moodboard/cocina_1.jpeg";
+import cocina_2 from "../assets/moodboard/cocina_2.jpeg";
+import cocina_3 from "../assets/moodboard/cocina_3.jpeg";
+import InspirationBoard from "../components/InspirationBoard.astro";
+
+const secciones = [
+    {
+        nombre: "Cocina",
+        plano: cocina_plano.src,
+        alt: "Plano de la cocina",
+        aream2: calculateArea([
+            { etiqueta: "Largo", valor: "6.00 m" },
+            { etiqueta: "Ancho", valor: "2 m" },
+        ]),
+        medidas: [
+            { etiqueta: "Largo", valor: "6.00 m" },
+            { etiqueta: "Ancho", valor: "2.00 m" },
+            { etiqueta: "Altura", valor: "2,50 m" },
+        ],
+    },
+];
+
+const ideas = [cocina_1.src, cocina_2.src, cocina_3.src];
+---
+
+<Layout
+    title="Nuestra Casa | Cocina"
+    description="Mobiliario y estado de compras de la cocina."
+>
+    <section
+        class="mb-7 rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft"
+    >
+        <h1 class="text-4xl text-grafito">Cocina</h1>
+        <p class="mt-3 max-w-3xl text-grafito/80">
+            Seguimiento del mobiliario principal del ambiente social. Actualiza
+            estado y enlaces para tener control del presupuesto y del estilo
+            general.
+        </p>
+    </section>
+    <DesignBoard
+        secciones={secciones}
+        representacion3d={iso_cocina.src}
+        titulo="Planos y medidas de la cocina"
+        descripcion="Aquí puedes guardar el plano de la cocina y sus medidas clave para diseño y mobiliario."
+    />
+
+    <InspirationBoard ideas={ideas} />
+    <FurnitureTable />
+</Layout>

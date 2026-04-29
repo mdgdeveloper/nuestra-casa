@@ -1,11 +1,105 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import ImageModalTrigger from "../components/ImageModalTrigger.astro";
+import { paleta } from "../data/color";
+// Importing Images
+import cocina1 from "../assets/moodboard/cocina_1.jpeg";
+import cocina2 from "../assets/moodboard/cocina_2.jpeg";
+import cocina3 from "../assets/moodboard/cocina_3.jpeg";
+import cocina4 from "../assets/moodboard/cocina_4.jpeg";
+import bano_1 from "../assets/moodboard/bano_1.jpeg";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const moodBoard = [
+	{
+		src: cocina1.src,
+		alt: "Vision general cocina",
+	},
+	{
+		src: cocina2.src,
+		alt: "Vision general cocina 2",
+	},
+	{
+		src: cocina3.src,
+		alt: "Vision general cocina 3",
+	},
+	{
+		src: cocina4.src,
+		alt: "Vision general cocina 4",
+	},
+	{
+		src: bano_1.src,
+		alt: "Vision general baño con detalles en latón",
+	},
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title="Nuestra Casa | Inicio"
+	description="Plan personal para documentar la decoración de nuestra casa."
+>
+	<section class="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
+		<div
+			class="space-y-6 rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft"
+		>
+			<p
+				class="inline-flex rounded-full bg-terracota/15 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-grafito"
+			>
+				Proyecto de interiorismo
+			</p>
+			<h1 class="text-4xl leading-tight text-grafito sm:text-5xl">
+				Nuestra Casa
+			</h1>
+			<div class="space-y-3">
+				<h2 class="text-2xl">Resumen del proyecto</h2>
+				<p class="max-w-2xl text-grafito/85">
+					Este sitio organiza decisiones de decoración para cada
+					ambiente: mobiliario, acabados, colores e iluminación. La
+					idea es mantener una referencia clara antes de comprar o
+					instalar.
+				</p>
+			</div>
+
+			<div>
+				<h2 class="mb-4 text-2xl">Tablero de inspiración</h2>
+				<div class="grid gap-3 sm:grid-cols-2">
+					{
+						moodBoard.map((item) => (
+							<ImageModalTrigger src={item.src} alt={item.alt}>
+								<img
+									src={item.src}
+									alt={item.alt}
+									class="h-40 w-full rounded-2xl object-cover"
+									loading="lazy"
+								/>
+							</ImageModalTrigger>
+						))
+					}
+				</div>
+			</div>
+		</div>
+
+		<aside
+			class="rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft"
+		>
+			<h2 class="mb-4 text-2xl">Paleta de colores</h2>
+			<ul class="space-y-3">
+				{
+					paleta.map((color) => (
+						<li class="flex items-center gap-3 rounded-2xl bg-arena/45 p-3">
+							<span
+								class="h-11 w-11 rounded-xl border border-grafito/10"
+								style={`background:${color.codigo}`}
+							/>
+							<div>
+								<p class="font-semibold">{color.nombre}</p>
+								<p class="text-sm text-grafito/70">
+									{color.codigo}
+								</p>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</aside>
+	</section>
 </Layout>

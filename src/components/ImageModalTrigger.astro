@@ -1,0 +1,126 @@
+---
+interface Props {
+	src: string;
+	alt: string;
+	class?: string;
+}
+
+const { src, alt, class: className = "" } = Astro.props as Props;
+---
+
+<button
+	type="button"
+	class:list={["group block cursor-zoom-in", className]}
+	data-image-modal-trigger
+	data-image-src={src}
+	data-image-alt={alt}
+	aria-haspopup="dialog"
+>
+	<slot />
+	<span class="sr-only">Abrir imagen en pantalla completa</span>
+</button>
+
+<script is:inline>
+	(() => {
+		if (window.__imageModalInitialized) {
+			return;
+		}
+
+		window.__imageModalInitialized = true;
+
+		const modalId = "image-modal-root";
+		const modalImageId = "image-modal-content";
+		const closeButtonId = "image-modal-close";
+
+		const modal = document.createElement("div");
+		modal.id = modalId;
+		modal.className =
+			"fixed inset-0 z-[90] hidden items-center justify-center bg-grafito/90 p-4";
+		modal.setAttribute("role", "dialog");
+		modal.setAttribute("aria-modal", "true");
+		modal.setAttribute("aria-hidden", "true");
+		modal.innerHTML = `
+			<div class="relative flex h-full w-full items-center justify-center">
+				<button
+					type="button"
+					id="${closeButtonId}"
+					class="absolute right-2 top-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-grafito transition hover:bg-white"
+				>
+					Cerrar
+				</button>
+				<img
+					id="${modalImageId}"
+					src=""
+					alt=""
+					class="w-[90vw] h-[90vh] object-contain rounded-xl object-contain shadow-2xl"
+				/>
+			</div>
+		`;
+
+		document.body.append(modal);
+
+		const modalImage = document.getElementById(modalImageId);
+		const closeButton = document.getElementById(closeButtonId);
+
+		const closeModal = () => {
+			modal.classList.add("hidden");
+			modal.classList.remove("flex");
+			modal.setAttribute("aria-hidden", "true");
+		};
+
+		const openModal = (src, alt) => {
+			if (!modalImage) {
+				return;
+			}
+
+			modalImage.src = src;
+			modalImage.alt = alt || "Imagen ampliada";
+			modal.classList.remove("hidden");
+			modal.classList.add("flex");
+			modal.setAttribute("aria-hidden", "false");
+		};
+
+		document.addEventListener("click", (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) {
+				return;
+			}
+
+			const trigger = target.closest("[data-image-modal-trigger]");
+			if (!trigger) {
+				return;
+			}
+
+			event.preventDefault();
+			const src = trigger.getAttribute("data-image-src");
+			if (!src) {
+				return;
+			}
+
+			const alt =
+				trigger.getAttribute("data-image-alt") || "Imagen ampliada";
+			openModal(src, alt);
+		});
+
+		modal.addEventListener("click", (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) {
+				return;
+			}
+
+			if (target === modal || target.closest(`#${closeButtonId}`)) {
+				closeModal();
+			}
+		});
+
+		if (closeButton) {
+			closeButton.addEventListener("click", closeModal);
+		}
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && modal.classList.contains("flex")) {
+				closeModal();
+			}
+		});
+	})();
+</script>

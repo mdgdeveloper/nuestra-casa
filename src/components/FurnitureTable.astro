@@ -1,0 +1,143 @@
+---
+import type { Mueble } from "../types/globalTypes";
+import ImageModalTrigger from "./ImageModalTrigger.astro";
+
+const { muebles = [] } = Astro.props as { muebles?: Mueble[] };
+---
+
+<section
+	class="rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-6 shadow-soft"
+>
+	<div
+		class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+	>
+		<h2 class="text-2xl text-grafito">Mobiliario</h2>
+		<fieldset
+			class="flex flex-wrap items-center gap-3 text-sm"
+			id="filtro-muebles"
+		>
+			<legend class="mr-2 font-semibold text-grafito"
+				>Mostrar solo:</legend
+			>
+			<label class="inline-flex items-center gap-2">
+				<input
+					type="radio"
+					name="estado"
+					value="Todos"
+					checked
+					class="accent-terracota"
+				/>
+				<span>Todos</span>
+			</label>
+			<label class="inline-flex items-center gap-2">
+				<input
+					type="radio"
+					name="estado"
+					value="Comprado"
+					class="accent-terracota"
+				/>
+				<span>Comprado</span>
+			</label>
+			<label class="inline-flex items-center gap-2">
+				<input
+					type="radio"
+					name="estado"
+					value="Pendiente"
+					class="accent-terracota"
+				/>
+				<span>Pendiente</span>
+			</label>
+		</fieldset>
+	</div>
+
+	<div class="overflow-x-auto">
+		<table class="min-w-full border-collapse text-left text-sm">
+			<thead>
+				<tr class="border-b border-neblina text-grafito">
+					<th class="px-3 py-3 font-semibold">Foto</th>
+					<th class="px-3 py-3 font-semibold">Nombre</th>
+					<th class="px-3 py-3 font-semibold">Medidas</th>
+					<th class="px-3 py-3 font-semibold">Material/Acabado</th>
+					<th class="px-3 py-3 font-semibold">Estado</th>
+					<th class="px-3 py-3 font-semibold">Enlace</th>
+				</tr>
+			</thead>
+			<tbody id="filas-muebles">
+				{
+					muebles.map((mueble, index) => (
+						<tr
+							class:list={[
+								"border-b border-neblina/80 transition-colors",
+								index % 2 === 0 ? "bg-white/60" : "bg-arena/45",
+							]}
+							data-estado={mueble.estado}
+						>
+							<td class="px-3 py-3">
+								<ImageModalTrigger
+									src={mueble.foto}
+									alt={`Foto de ${mueble.nombre}`}
+									class="inline-flex flex-col items-start gap-1"
+								>
+									<img
+										src={mueble.foto}
+										alt={`Foto de ${mueble.nombre}`}
+										class="h-14 w-14 rounded-xl object-cover"
+										loading="lazy"
+									/>
+									<span class="text-xs font-medium text-terracota underline decoration-terracota/60 underline-offset-2 transition group-hover:text-grafito">
+										Ver imagen
+									</span>
+								</ImageModalTrigger>
+							</td>
+							<td class="px-3 py-3 font-medium text-grafito">
+								{mueble.nombre}
+							</td>
+							<td class="px-3 py-3">{mueble.medidas}</td>
+							<td class="px-3 py-3">{mueble.acabado}</td>
+							<td class="px-3 py-3">
+								<span
+									class:list={[
+										"rounded-full px-3 py-1 text-xs font-semibold",
+										mueble.estado === "Comprado"
+											? "bg-oliva/20 text-grafito"
+											: "bg-terracota/20 text-grafito",
+									]}
+								>
+									{mueble.estado}
+								</span>
+							</td>
+							<td class="px-3 py-3">
+								<a
+									href={mueble.enlace}
+									class="font-medium text-terracota hover:underline"
+								>
+									Ver referencia
+								</a>
+							</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+</section>
+
+<script>
+	const filtros = document.querySelectorAll('input[name="estado"]');
+	const filas = document.querySelectorAll("[data-estado]");
+
+	filtros.forEach((filtro) => {
+		filtro.addEventListener("change", () => {
+			const estadoSeleccionado = (filtro as HTMLInputElement).value;
+
+			filas.forEach((fila) => {
+				const estadoFila = fila.getAttribute("data-estado");
+				const mostrar =
+					estadoSeleccionado === "Todos" ||
+					estadoFila === estadoSeleccionado;
+
+				fila.classList.toggle("hidden", !mostrar);
+			});
+		});
+	});
+</script>

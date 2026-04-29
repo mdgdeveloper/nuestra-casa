@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--color-mueble: #f6f3ee;
+	/* Blanco lino cálido, fiel a los armarios */
+	--color-madera: #6b4d32;
+	/* Rico nogal, para el suelo y bases de taburetes */
+	--color-fibra: #d9b88e;
+	/* Ratán natural y paja dorada de las lámparas */
+	--color-metal: #d9c89e;
+	/* Latón mate/oro cepillado (no bronce/grafito) de los tiradores y grifo */
+	--color-encimera: #f2f1ef;
+	/* Mármol blanco perla con vetas */
+	--color-planta: #7a8264;
+	/* Verde oliva de las hojas */
+	/* Color secundario para macetas */
+	--color-ceramica: #e2dbc9;
+	/* Cerámica arenosa */
+}
+
+html {
+	background:
+		radial-gradient(circle at top right, rgba(201, 140, 90, 0.2), transparent 35%),
+		radial-gradient(circle at bottom left, rgba(139, 138, 101, 0.14), transparent 40%),
+		var(--color-fondo);
+}
+
+body {
+	min-height: 100vh;
+	font-family: 'Manrope', sans-serif;
+	color: var(--color-grafito);
+	line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: 'Fraunces', serif;
+	letter-spacing: 0.01em;
+}
