@@ -7,7 +7,8 @@ import iso_comedor from "../assets/planos/iso_comedor.png";
 import InspirationBoard from "../components/InspirationBoard.astro";
 
 // Imagenes de Inspiracion
-import salon_1 from "../assets/moodboard/cocina_1.jpeg";
+import salon_1 from "../assets/moodboard/salon_1.jpg";
+import salon_2 from "../assets/moodboard/salon_2.jpg";
 import MaterialesBoard from "../components/MaterialesBoard.astro";
 import { calculateArea } from "../lib/calculateArea.ts";
 
@@ -72,7 +73,7 @@ const muebles = [
 	</section>
 
 	<DesignBoard secciones={secciones} representacion3d={iso_comedor.src} />
-	<InspirationBoard ideas={[salon_1.src, salon_1.src, salon_1.src]} />
+	<InspirationBoard ideas={[salon_1.src, salon_2.src]} />
 	<MaterialesBoard />
 	<FurnitureTable muebles={muebles} />
 </Layout>
