@@ -1,0 +1,168 @@
+---
+import { presupuestosPorEstancia } from "../data/presupuesto";
+
+type EstanciaKey = keyof typeof presupuestosPorEstancia;
+
+interface Props {
+    estancia?: EstanciaKey;
+    titulo?: string;
+    descripcion?: string;
+}
+
+const {
+    estancia = "cocina",
+    titulo = "Presupuesto",
+    descripcion = "Coste total presupuestado para la estancia",
+} = Astro.props as Props;
+
+const presupuesto = presupuestosPorEstancia[estancia];
+const partidas = presupuesto?.partidasIncluidas ?? [];
+
+const totalCalculado = partidas.reduce(
+    (acc, partida) => acc + partida.total,
+    0,
+);
+const totalFinal = presupuesto?.total ?? totalCalculado;
+const desviacion = Math.abs(totalFinal - totalCalculado);
+
+const formatoMoneda = new Intl.NumberFormat("es-ES", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+});
+
+const formatoNumero = new Intl.NumberFormat("es-ES", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+});
+
+const etiquetasUnidad: Record<string, string> = {
+    m2: "m2",
+    ml: "ml",
+    uds: "uds",
+    importe_fijo: "importe fijo",
+};
+
+const mediaPartida =
+    partidas.length > 0 ? totalCalculado / partidas.length : totalCalculado;
+
+const formulaPartida = (cantidad: number, unidad: string, precio: number) => {
+    if (unidad === "importe_fijo") {
+        return `Importe fijo: ${formatoMoneda.format(precio)}`;
+    }
+
+    return `${formatoNumero.format(cantidad)} ${etiquetasUnidad[unidad] ?? unidad} x ${formatoMoneda.format(precio)}`;
+};
+---
+
+<section
+    class="mb-7 mt-7 rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft"
+>
+    <div class="mb-6 flex flex-col gap-2">
+        <h2 class="text-3xl text-grafito">{titulo}</h2>
+        <p class="max-w-3xl text-sm text-grafito/75">{descripcion}</p>
+    </div>
+
+    {
+        presupuesto ? (
+            <div class="space-y-5">
+                <div class="grid gap-4 md:grid-cols-3">
+                    <article class="rounded-2xl border border-neblina/80 bg-gradient-to-br from-arena/70 to-white/80 p-4">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-grafito/60">
+                            Estancia
+                        </p>
+                        <p class="mt-2 text-2xl text-grafito">
+                            {presupuesto.nombre}
+                        </p>
+                    </article>
+
+                    <article class="rounded-2xl border border-neblina/80 bg-gradient-to-br from-terracota/15 to-white/80 p-4">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-grafito/60">
+                            Total presupuestado
+                        </p>
+                        <p class="mt-2 text-2xl font-semibold text-grafito">
+                            {formatoMoneda.format(totalFinal)}
+                        </p>
+                    </article>
+
+                    <article class="rounded-2xl border border-neblina/80 bg-gradient-to-br from-oliva/15 to-white/80 p-4">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-grafito/60">
+                            Resumen
+                        </p>
+                        <p class="mt-2 text-sm text-grafito/80">
+                            {partidas.length} partidas · media{" "}
+                            {formatoMoneda.format(mediaPartida)}
+                        </p>
+                    </article>
+                </div>
+
+                {partidas.length > 0 ? (
+                    <div class="overflow-hidden rounded-2xl border border-neblina/80 bg-white/75">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full border-collapse text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-neblina bg-arena/45 text-grafito">
+                                        <th class="px-4 py-3 font-semibold">
+                                            Partida
+                                        </th>
+                                        <th class="px-4 py-3 font-semibold">
+                                            Calculo
+                                        </th>
+                                        <th class="px-4 py-3 font-semibold text-right">
+                                            Subtotal
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {partidas.map((partida, index) => (
+                                        <tr
+                                            class:list={[
+                                                "border-b border-neblina/60 last:border-b-0",
+                                                index % 2 === 0
+                                                    ? "bg-white/70"
+                                                    : "bg-arena/40",
+                                            ]}
+                                        >
+                                            <td class="px-4 py-3 font-medium text-grafito">
+                                                {partida.concepto}
+                                            </td>
+                                            <td class="px-4 py-3 text-grafito/80">
+                                                {formulaPartida(
+                                                    partida.cantidad,
+                                                    partida.unidad,
+                                                    partida.precioUnitario,
+                                                )}
+                                            </td>
+                                            <td class="px-4 py-3 text-right font-semibold text-grafito">
+                                                {formatoMoneda.format(
+                                                    partida.total,
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                ) : (
+                    <div class="rounded-2xl border border-dashed border-neblina bg-arena/50 p-5 text-sm text-grafito/80">
+                        Aun no hay partidas cargadas para esta estancia.
+                    </div>
+                )}
+
+                {desviacion > 0.01 && (
+                    <p class="rounded-xl border border-terracota/30 bg-terracota/10 px-4 py-3 text-sm text-grafito/85">
+                        El total manual difiere del total calculado por partidas
+                        en {formatoMoneda.format(desviacion)}.
+                    </p>
+                )}
+            </div>
+        ) : (
+            <div class="rounded-2xl border border-dashed border-neblina bg-arena/50 p-5 text-sm text-grafito/80">
+                No se encontro presupuesto para la estancia{" "}
+                <span class="font-semibold">{estancia}</span>.
+            </div>
+        )
+    }
+</section>

@@ -11,6 +11,7 @@ import salon_1 from "../assets/moodboard/salon_1.jpg";
 import salon_2 from "../assets/moodboard/salon_2.jpg";
 import MaterialesBoard from "../components/MaterialesBoard.astro";
 import { calculateArea } from "../lib/calculateArea.ts";
+import PriceInfo from "../components/PriceInfo.astro";
 
 const secciones = [
 	{
@@ -71,9 +72,9 @@ const muebles = [
 			general.
 		</p>
 	</section>
-
 	<DesignBoard secciones={secciones} representacion3d={iso_comedor.src} />
 	<InspirationBoard ideas={[salon_1.src, salon_2.src]} />
 	<MaterialesBoard />
+	<PriceInfo estancia="salon" />
 	<FurnitureTable muebles={muebles} />
 </Layout>

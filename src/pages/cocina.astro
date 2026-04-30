@@ -6,6 +6,7 @@ import cocina_plano from "../assets/planos/cocina_plano.png";
 import iso_cocina from "../assets/planos/iso_cocina.png";
 import { calculateArea } from "../lib/calculateArea";
 import DesignBoard from "../components/DesignBoard.astro";
+import PriceInfo from "../components/PriceInfo.astro";
 
 // Ideas
 import cocina_1 from "../assets/moodboard/cocina_1.jpeg";
@@ -63,5 +64,6 @@ const ideas = [
     />
 
     <InspirationBoard ideas={ideas} />
+    <PriceInfo estancia="cocina" />
     <FurnitureTable />
 </Layout>

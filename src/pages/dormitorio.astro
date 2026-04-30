@@ -1,0 +1,71 @@
+---
+import FurnitureTable from "../components/FurnitureTable.astro";
+import Layout from "../layouts/Layout.astro";
+
+// Main Images
+import dormitorio from "../assets/planos/dormitorio.png";
+import iso_dormitorio from "../assets/planos/iso_dormitorio.png";
+
+// Funciones
+import { calculateArea } from "../lib/calculateArea";
+
+// Componentes
+import DesignBoard from "../components/DesignBoard.astro";
+import PriceInfo from "../components/PriceInfo.astro";
+import InspirationBoard from "../components/InspirationBoard.astro";
+
+// Ideas
+import dormitorio_1 from "../assets/moodboard/dormitorio_1.jpg";
+import dormitorio_2 from "../assets/moodboard/dormitorio_2.jpg";
+import dormitorio_3 from "../assets/moodboard/dormitorio_3.jpg";
+import dormitorio_4 from "../assets/moodboard/dormitorio_4.jpg";
+
+const secciones = [
+    {
+        nombre: "Dormitorio",
+        plano: dormitorio.src,
+        alt: "Plano del dormitorio",
+        aream2: calculateArea([
+            { etiqueta: "Largo", valor: "8,33 m" },
+            { etiqueta: "Ancho", valor: "4,19 m" },
+        ]),
+        medidas: [
+            { etiqueta: "Largo", valor: "8,33 m" },
+            { etiqueta: "Ancho", valor: "4,19 m" },
+            { etiqueta: "Altura", valor: "2,50 m" },
+        ],
+    },
+];
+
+const ideas = [
+    dormitorio_1.src,
+    dormitorio_2.src,
+    dormitorio_3.src,
+    dormitorio_4.src,
+];
+---
+
+<Layout
+    title="Nuestra Casa | Dormitorio"
+    description="Mobiliario y estado de compras del dormitorio."
+>
+    <section
+        class="mb-7 rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft"
+    >
+        <h1 class="text-4xl text-grafito">Dormitorio</h1>
+        <p class="mt-3 max-w-3xl text-grafito/80">
+            Seguimiento del mobiliario principal del dormitorio. Actualiza
+            estado y enlaces para tener control del presupuesto y del estilo
+            general.
+        </p>
+    </section>
+    <DesignBoard
+        secciones={secciones}
+        representacion3d={iso_dormitorio.src}
+        titulo="Planos y medidas del dormitorio"
+        descripcion="Aquí puedes guardar el plano del dormitorio y sus medidas clave para diseño y mobiliario."
+    />
+    <InspirationBoard ideas={ideas} />
+    <PriceInfo estancia="dormitorio" />
+    <FurnitureTable />
+</Layout>
