@@ -1,3 +1,5 @@
+import type Banos from "../pages/banos.astro";
+
 type Unidad = "m2" | "ml" | "uds" | "importe_fijo";
 
 type PartidaPresupuesto = {
@@ -74,10 +76,39 @@ export const presupuestosPorEstancia: Record<string, PresupuestoEstancia> = {
         ],
         total: 1480,
     },
-    bano: {
-        nombre: "Bano",
-        partidasIncluidas: [],
-        total: 0,
+    banos: {
+        nombre: "Baños",
+        partidasIncluidas: [
+            {
+                concepto: "Alicatado cerámico gres porcelánico 30x60",
+                cantidad: 72.96,
+                unidad: "m2",
+                precioUnitario: 55.05,
+                total: 4014.53,
+            },
+            {
+                concepto: "Plato de ducha resina 120x80 cm con grifería",
+                cantidad: 3,
+                unidad: "uds",
+                precioUnitario: 180,
+                total: 540,
+            },
+            {
+                concepto: "Lavabo semiempotrado con mueble y grifería",
+                cantidad: 5,
+                unidad: "uds",
+                precioUnitario: 140,
+                total: 700,
+            },
+            {
+                concepto: "Inodoro tanque bajo porcelana vitrificada",
+                cantidad: 3,
+                unidad: "uds",
+                precioUnitario: 220,
+                total: 660,
+            }
+        ],
+        total: 5914.53,
     },
     pasillo: {
         nombre: "Pasillo",

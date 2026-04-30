@@ -1,0 +1,96 @@
+---
+import FurnitureTable from "../components/FurnitureTable.astro";
+import Layout from "../layouts/Layout.astro";
+
+// Main images
+import bano_principal from "../assets/planos/bano_principal.png";
+import bano_comun from "../assets/planos/bano_comun.png";
+import bano_primera_planta from "../assets/planos/bano_primera_planta.png";
+import iso_banos from "../assets/planos/iso_bano.jpeg";
+
+// Funciones
+import { calculateArea } from "../lib/calculateArea";
+
+// Components
+import DesignBoard from "../components/DesignBoard.astro";
+import PriceInfo from "../components/PriceInfo.astro";
+import InspirationBoard from "../components/InspirationBoard.astro";
+
+// Ideas
+import bano_1 from "../assets/moodboard/bano_1.jpg";
+import bano_2 from "../assets/moodboard/bano_2.jpg";
+import bano_3 from "../assets/moodboard/bano_3.jpg";
+import bano_4 from "../assets/moodboard/bano_4.jpg";
+
+// Secciones
+const secciones = [
+    {
+        nombre: "Baño Principal",
+        plano: bano_principal.src,
+        alt: "Plano del baño principal",
+        aream2: calculateArea([
+            { etiqueta: "Largo", valor: "3.13 m" },
+            { etiqueta: "Ancho", valor: "1.70 m" },
+        ]),
+        medidas: [
+            { etiqueta: "Largo", valor: "3,13 m" },
+            { etiqueta: "Ancho", valor: "1,70 m" },
+            { etiqueta: "Altura", valor: "2,50 m" },
+        ],
+    },
+    {
+        nombre: "Baño Comun",
+        plano: bano_comun.src,
+        alt: "Plano del baño comun",
+        aream2: calculateArea([
+            { etiqueta: "Largo", valor: "2.38 m" },
+            { etiqueta: "Ancho", valor: "2.96 m" },
+        ]),
+        medidas: [
+            { etiqueta: "Largo", valor: "2,38 m" },
+            { etiqueta: "Ancho", valor: "2,96 m" },
+            { etiqueta: "Altura", valor: "2,50 m" },
+        ],
+    },
+    {
+        nombre: "Baño Primera planta",
+        plano: bano_primera_planta.src,
+        alt: "Plano del baño de la primera planta",
+        aream2: calculateArea([
+            { etiqueta: "Largo", valor: "3.07 m" },
+            { etiqueta: "Ancho", valor: "1.50 m" },
+        ]),
+        medidas: [
+            { etiqueta: "Largo", valor: "3,07 m" },
+            { etiqueta: "Ancho", valor: "1,50 m" },
+            { etiqueta: "Altura", valor: "2,50 m" },
+        ],
+    },
+];
+
+const ideas = [bano_1, bano_2, bano_3, bano_4];
+---
+
+<Layout
+    title="Nuestra Casa | Baños"
+    description="Mobiliario y estado de compras de los baños."
+>
+    <section
+        class="mb-7 rounded-3xl border border-white/80 bg-[color:var(--color-superficie)] p-7 shadow-soft"
+    >
+        <h1 class="text-4xl text-grafito">Baños</h1>
+        <p class="mt-3 max-w-3xl text-grafito/80">
+            Seguimiento del mobiliario principal de los baños. Actualiza estado
+            y enlaces para tener control del presupuesto y del estilo general.
+        </p>
+    </section>
+    <DesignBoard
+        secciones={secciones}
+        representacion3d={iso_banos.src}
+        titulo="Planos y medidas de los baños"
+        descripcion="Aquí puedes guardar el plano de los baños y sus medidas clave para diseño y mobiliario."
+    />
+    <InspirationBoard ideas={ideas.map((img) => img.src)} />
+    <PriceInfo estancia="banos" />
+    <FurnitureTable />
+</Layout>
